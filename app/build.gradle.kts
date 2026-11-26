@@ -10,6 +10,7 @@ plugins {
 configure<ApplicationExtension> {
     namespace = "com.botpa.turbophotos"
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "com.botpa.turbophotos"
