@@ -964,7 +964,9 @@ class VideoActivity : BaseActivity() {
         Storage.putBool(StoragePairs.VIDEO_LOOP, isLooping)
 
         //Update loop button
-        overlayLoop.setIconResource(if (isLooping) R.drawable.icon_video_repeat_on else R.drawable.icon_video_repeat_off)
+        overlayLoop.post {
+            overlayLoop.setIconResource(if (isLooping) R.drawable.icon_video_repeat_on else R.drawable.icon_video_repeat_off)
+        }
     }
 
       /*$$$$$              /$$     /$$
