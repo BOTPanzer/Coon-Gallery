@@ -29,6 +29,5 @@
     <style name="ThemeOverlay.TurboPhotos.AlertDialog" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog">
         <item name="materialAlertDialogTitleTextStyle">@style/Widget.TurboPhotos.AlertDialog.Title</item>
         <item name="materialAlertDialogBodyTextStyle">@style/TextAppearance.TurboPhotos.Dialog.Content</item>
-        <item name="android:background">?attr/colorSurfaceContainerLow</item>
     </style>
 </resources>
