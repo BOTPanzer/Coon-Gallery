@@ -48,6 +48,7 @@ import com.botpa.turbophotos.gallery.views.lists.GridListSeparator
 import com.botpa.turbophotos.gallery.views.lists.fastscroller.FastScroller
 import com.botpa.turbophotos.gallery.views.lists.fastscroller.FastScrollerBuilder
 import com.botpa.turbophotos.screens.album.AlbumActivity
+import com.botpa.turbophotos.screens.album.DragSelectTouchListener
 import com.botpa.turbophotos.screens.home.filters.FiltersDialog
 import com.botpa.turbophotos.screens.home.filters.FiltersItem
 import com.botpa.turbophotos.screens.home.pins.PinsAdapter
@@ -85,11 +86,16 @@ class HomeActivity : BaseActivity() {
     private val isWorking get(): Boolean = isLibraryLoading || !isLibraryLoaded || searchHelper.isSearching
 
     companion object {
+        //Pins
         private var arePinsDirty: Boolean = false
 
         fun markPinsAsDirty() {
             arePinsDirty = true
         }
+
+        //List grid
+        const val MIN_ITEMS_PER_ROW: Int = 1
+        const val MAX_ITEMS_PER_ROW: Int = 5
     }
 
     //Permissions
@@ -754,6 +760,10 @@ class HomeActivity : BaseActivity() {
      \______/    \___/  |__/  |__/ \_______/|_*/
 
     //List grid
+    private val portraitListItemsPerRow: Int get() {
+        return Storage.getInt(StoragePairs.HOME_ITEMS_PER_ROW)
+    }
+
     private val listItemsPerRow: Int get() {
         //Check if in horizontal orientation
         val isHorizontal = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -763,7 +773,7 @@ class HomeActivity : BaseActivity() {
         val ratio = (metrics.widthPixels.toFloat() / metrics.heightPixels.toFloat())
 
         //Get portrait items per row
-        val itemsPerRow = Storage.getInt(StoragePairs.HOME_ITEMS_PER_ROW)
+        val itemsPerRow = portraitListItemsPerRow
 
         //Return items per row for current orientation
         return if (isHorizontal) (itemsPerRow * ratio).toInt() else itemsPerRow

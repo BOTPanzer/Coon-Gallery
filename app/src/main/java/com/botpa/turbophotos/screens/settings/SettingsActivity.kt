@@ -56,7 +56,10 @@ import com.botpa.turbophotos.gallery.modals.BulletPointsDialog
 import com.botpa.turbophotos.gallery.modals.FileExplorerDialog
 import com.botpa.turbophotos.gallery.modals.FolderExplorerDialog
 import com.botpa.turbophotos.gallery.search.models.DownloadState
+import com.botpa.turbophotos.screens.album.AlbumActivity
+import com.botpa.turbophotos.screens.home.HomeActivity
 import java.io.File
+import kotlin.ranges.rangeTo
 
 class SettingsActivity : AppCompatActivity() {
 
@@ -737,8 +740,8 @@ class SettingsActivity : AppCompatActivity() {
                                             view.homeItemsPerRow = newValue
                                         },
                                         onValueChangeFinished = { view.saveHomeItemsPerRow() },
-                                        valueRange = 1f..5f,
-                                        steps = 3,
+                                        valueRange = HomeActivity.MIN_ITEMS_PER_ROW.toFloat()..HomeActivity.MAX_ITEMS_PER_ROW.toFloat(),
+                                        steps = HomeActivity.MAX_ITEMS_PER_ROW - HomeActivity.MIN_ITEMS_PER_ROW - 1,
                                         modifier = Modifier
                                             .weight(0.5f)
                                     )
@@ -790,8 +793,8 @@ class SettingsActivity : AppCompatActivity() {
                                             view.albumItemsPerRow = newValue
                                         },
                                         onValueChangeFinished = { view.saveAlbumItemsPerRow() },
-                                        valueRange = 1f..5f,
-                                        steps = 3,
+                                        valueRange = AlbumActivity.MIN_ITEMS_PER_ROW.toFloat()..AlbumActivity.MAX_ITEMS_PER_ROW.toFloat(),
+                                        steps = AlbumActivity.MAX_ITEMS_PER_ROW - AlbumActivity.MIN_ITEMS_PER_ROW - 1,
                                         modifier = Modifier
                                             .weight(0.5f)
                                     )

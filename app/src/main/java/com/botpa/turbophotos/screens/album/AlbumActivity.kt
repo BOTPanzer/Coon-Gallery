@@ -1,9 +1,11 @@
 package com.botpa.turbophotos.screens.album
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.view.KeyEvent
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
@@ -69,6 +71,12 @@ class AlbumActivity : BaseActivity() {
     private var isInit = false
 
     private val isWorking get(): Boolean = isLibraryLoading || searchHelper.isSearching
+
+    companion object {
+        //List grid
+        const val MIN_ITEMS_PER_ROW: Int = 1
+        const val MAX_ITEMS_PER_ROW: Int = 5
+    }
 
     //Events
     private val onRefresh = RefreshEvent { updated -> this.manageRefresh(updated) }
@@ -393,6 +401,16 @@ class AlbumActivity : BaseActivity() {
             onDragSelectingChanged = { isDragSelecting ->
                 //Disable swipe refresh layout when drag selecting
                 albumRefreshLayout.requestDisallowInterceptTouchEvent(isDragSelecting)
+            },
+            onChangeSpanCount = { delta ->
+                //Get new portrait items per row
+                val newItemsPerRow = portraitListItemsPerRow + delta
+
+                //Check if it can be updated
+                if (newItemsPerRow in MIN_ITEMS_PER_ROW..MAX_ITEMS_PER_ROW) {
+                    Storage.putInt(StoragePairs.ALBUM_ITEMS_PER_ROW, newItemsPerRow)
+                    updateListItemsPerRow()
+                }
             }
         ))
 
@@ -788,6 +806,10 @@ class AlbumActivity : BaseActivity() {
     }
 
     //List grid
+    private val portraitListItemsPerRow: Int get() {
+        return Storage.getInt(StoragePairs.ALBUM_ITEMS_PER_ROW)
+    }
+
     private val listItemsPerRow: Int get() {
         //Check if in horizontal orientation
         val isHorizontal = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -797,7 +819,7 @@ class AlbumActivity : BaseActivity() {
         val ratio = (metrics.widthPixels.toFloat() / metrics.heightPixels.toFloat())
 
         //Get portrait items per row
-        val itemsPerRow = Storage.getInt(StoragePairs.ALBUM_ITEMS_PER_ROW)
+        val itemsPerRow = portraitListItemsPerRow
 
         //Return items per row for current orientation
         return if (isHorizontal) (itemsPerRow * ratio).toInt() else itemsPerRow
