@@ -27,6 +27,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="14dp"
         android:fontFamily="@font/opificio_bold_rounded"
+        android:paddingHorizontal="15dp"
         android:text="@string/home_pinned_title"
         android:textColor="?attr/colorOnSurface"
         android:textSize="16sp" />
@@ -40,7 +41,9 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/pinsList"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingHorizontal="15dp" />
 
     </LinearLayout>
 
@@ -49,6 +52,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="14dp"
         android:fontFamily="@font/opificio_bold_rounded"
+        android:paddingHorizontal="15dp"
         android:text="@string/home_albums_title"
         android:textColor="?attr/colorOnSurface"
         android:textSize="16sp" />

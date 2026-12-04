@@ -3,13 +3,19 @@ package com.botpa.turbophotos.gallery.views.lists
 import android.graphics.Rect
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
+import com.botpa.turbophotos.util.Orion.dpToPx
 
-class GridListSeparator(private val space: Int, var spanCount: Int, private val headerCount: Int = 0) : RecyclerView.ItemDecoration() {
+class GridListSeparator(
+    var spanCount: Int,
+    private val gapSpace: Int,
+    private val headerCount: Int = 0,
+    private val sideSpace: Int = 0
+) : RecyclerView.ItemDecoration() {
 
     override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
         //Get density & gap size info
-        val density = parent.context.resources.displayMetrics.density
-        val gapSize = (space * density).toInt()
+        val gapSize = gapSpace.dpToPx
+        val outerGapSize = sideSpace.dpToPx
 
         //Get position (skip the header)
         val position = parent.getChildLayoutPosition(view)
@@ -22,9 +28,20 @@ class GridListSeparator(private val space: Int, var spanCount: Int, private val 
         val adjPosition = position - headerCount
         val column = adjPosition % spanCount
 
-        //Apply the same logic as before, but on the adjusted position
-        outRect.left = column * gapSize / spanCount
-        outRect.right = gapSize - (column + 1) * gapSize / spanCount
+        //Calculate column spacing
+        var left = column * gapSize / spanCount
+        var right = gapSize - (column + 1) * gapSize / spanCount
+
+        //Add outer side padding to far edges
+        if (column == 0) {
+            left += outerGapSize
+        }
+        if (column == spanCount - 1) {
+            right += outerGapSize
+        }
+
+        outRect.left = left
+        outRect.right = right
 
         //Add top space if not in the first row
         if (adjPosition >= spanCount) {

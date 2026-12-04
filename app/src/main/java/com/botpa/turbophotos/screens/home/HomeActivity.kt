@@ -585,7 +585,7 @@ class HomeActivity : BaseActivity() {
             homeAdapter.getItemViewType(position) == 0
         }
         homeList.setLayoutManager(homeLayoutManager)
-        homeDecorator = GridListSeparator(20, homeLayoutManager.spanCount, 1)
+        homeDecorator = GridListSeparator(homeLayoutManager.spanCount, 20, 1, 15)
         homeList.addItemDecoration(homeDecorator)
         (homeList.itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
 

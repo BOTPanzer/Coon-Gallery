@@ -676,7 +676,7 @@ class AlbumActivity : BaseActivity() {
             albumAdapter.getItemViewType(position) == 0
         }
         albumList.setLayoutManager(albumLayoutManager)
-        albumDecorator = GridListSeparator(2, albumLayoutManager.spanCount, 1)
+        albumDecorator = GridListSeparator(albumLayoutManager.spanCount, 2, 1)
         albumList.addItemDecoration(albumDecorator)
         (albumList.itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
 
