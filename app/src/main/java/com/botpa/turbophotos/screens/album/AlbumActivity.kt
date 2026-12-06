@@ -827,11 +827,41 @@ class AlbumActivity : BaseActivity() {
 
     private fun updateListItemsPerRow() {
         val newItemsPerRow = listItemsPerRow
-        if (albumLayoutManager.spanCount != newItemsPerRow) {
-            albumLayoutManager.setSpanCount(newItemsPerRow)
-            albumDecorator.spanCount = newItemsPerRow
-            albumList.invalidateItemDecorations()
+        if (albumLayoutManager.spanCount == newItemsPerRow) return
+
+        val anchor = findAnchorItem()
+
+        albumLayoutManager.spanCount = newItemsPerRow
+        albumDecorator.spanCount = newItemsPerRow
+        albumList.invalidateItemDecorations()
+
+        if (anchor != null) {
+            albumLayoutManager.scrollToPositionWithOffset(anchor.position, anchor.topOffset)
         }
+    }
+
+    private data class AnchorInfo(val position: Int, val topOffset: Int)
+
+    private fun findAnchorItem(): AnchorInfo? {
+        val firstVisible = albumLayoutManager.findFirstVisibleItemPosition()
+        val lastVisible = albumLayoutManager.findLastVisibleItemPosition()
+        if (firstVisible == RecyclerView.NO_POSITION || lastVisible < firstVisible) {
+            return null
+        }
+
+        //Prefer the first visible non-header item so a photo stays anchored rather than a section header
+        for (pos in firstVisible..lastVisible) {
+            if (albumAdapter.getItemViewType(pos) != 0) {
+                val view = albumLayoutManager.findViewByPosition(pos)
+                if (view != null) {
+                    return AnchorInfo(pos, view.top)
+                }
+            }
+        }
+
+        //Fallback to first visible item if only a header is visible
+        val fallbackView = albumLayoutManager.findViewByPosition(firstVisible) ?: return null
+        return AnchorInfo(firstVisible, fallbackView.top)
     }
 
     //Navbar
