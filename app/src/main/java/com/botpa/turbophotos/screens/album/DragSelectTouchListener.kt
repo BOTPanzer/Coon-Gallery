@@ -61,6 +61,7 @@ class DragSelectTouchListener(
     }
 
     //Pinch
+    private var hasZoomed = false
     private var isPinching = false
     private var accumulatedScale = 1f
 
@@ -130,21 +131,26 @@ class DragSelectTouchListener(
                 //Update scale
                 accumulatedScale *= detector.scaleFactor
 
-                //Check size
-                if (accumulatedScale < 0.82f) {
-                    //Pinch in -> Show more items
-                    onChangeSpanCount?.invoke(+1)
-                    accumulatedScale = 1f
-                } else if (accumulatedScale > 1.22f) {
-                    //Pinch out -> Show less items
-                    onChangeSpanCount?.invoke(-1)
-                    accumulatedScale = 1f
+                //Check size to zoom
+                if (!hasZoomed) {
+                    if (accumulatedScale < 0.9f) {
+                        //Pinch in -> Show more items
+                        onChangeSpanCount?.invoke(+1)
+                        accumulatedScale = 1f
+                        hasZoomed = true
+                    } else if (accumulatedScale > 1.3f) {
+                        //Pinch out -> Show less items
+                        onChangeSpanCount?.invoke(-1)
+                        accumulatedScale = 1f
+                        hasZoomed = true
+                    }
                 }
                 return true
             }
 
             override fun onScaleEnd(detector: ScaleGestureDetector) {
                 //Stop pinching
+                hasZoomed = false
                 isPinching = false
                 accumulatedScale = 1f
             }
