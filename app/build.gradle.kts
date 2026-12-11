@@ -16,8 +16,8 @@ configure<ApplicationExtension> {
         applicationId = "com.botpa.turbophotos"
         minSdk = 31
         targetSdk = 37
-        versionCode = 16
-        versionName = "2.2.0"
+        versionCode = 17
+        versionName = "2.3.0"
         ndk {
             abiFilters.clear()
             abiFilters.addAll(listOf("arm64-v8a", "x86_64"))
