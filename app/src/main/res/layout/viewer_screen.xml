@@ -78,7 +78,7 @@
                                 android:layout_height="24dp"
                                 android:layout_marginStart="10dp"
                                 app:srcCompat="@drawable/icon_action_favourite_on"
-                                app:tint="?attr/colorOnSurface" />
+                                app:tint="#E4A91F" />
 
                         </LinearLayout>
 
