@@ -106,142 +106,196 @@
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/overlayInfo"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
                                 android:layout_gravity="center_horizontal"
                                 app:cardBackgroundColor="#00000000"
-                                app:cardCornerRadius="20dp"
+                                app:cardCornerRadius="10dp"
                                 app:cardElevation="0dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintHorizontal_chainStyle="spread_inside"
                                 app:layout_constraintLeft_toLeftOf="parent"
                                 app:layout_constraintRight_toLeftOf="@+id/overlayShare"
-                                app:layout_constraintTop_toTopOf="parent">
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintWidth_max="70dp"
+                                app:layout_constraintWidth_min="40dp">
 
-                                <ImageView
+                                <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="?attr/selectableItemBackground"
-                                    android:padding="8dp"
-                                    app:srcCompat="@drawable/icon_action_properties"
-                                    app:tint="?attr/colorOnSurface" />
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        app:srcCompat="@drawable/icon_action_properties"
+                                        app:tint="?attr/colorOnSurface" />
+
+                                </LinearLayout>
 
                             </androidx.cardview.widget.CardView>
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/overlayShare"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
                                 android:layout_gravity="center_horizontal"
                                 app:cardBackgroundColor="#00000000"
-                                app:cardCornerRadius="20dp"
+                                app:cardCornerRadius="10dp"
                                 app:cardElevation="0dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintLeft_toRightOf="@+id/overlayInfo"
                                 app:layout_constraintRight_toLeftOf="@+id/overlayEdit"
-                                app:layout_constraintTop_toTopOf="parent">
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintWidth_max="70dp"
+                                app:layout_constraintWidth_min="40dp">
 
-                                <ImageView
+                                <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="?attr/selectableItemBackground"
-                                    android:padding="8dp"
-                                    app:srcCompat="@drawable/icon_action_share"
-                                    app:tint="?attr/colorOnSurface" />
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        app:srcCompat="@drawable/icon_action_share"
+                                        app:tint="?attr/colorOnSurface" />
+
+                                </LinearLayout>
 
                             </androidx.cardview.widget.CardView>
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/overlayEdit"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
                                 android:layout_gravity="center_horizontal"
                                 app:cardBackgroundColor="#00000000"
-                                app:cardCornerRadius="20dp"
+                                app:cardCornerRadius="10dp"
                                 app:cardElevation="0dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintLeft_toRightOf="@+id/overlayShare"
                                 app:layout_constraintRight_toLeftOf="@+id/overlayFavourite"
-                                app:layout_constraintTop_toTopOf="parent">
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintWidth_max="70dp"
+                                app:layout_constraintWidth_min="40dp">
 
-                                <ImageView
+                                <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="?attr/selectableItemBackground"
-                                    android:padding="8dp"
-                                    app:srcCompat="@drawable/icon_action_edit"
-                                    app:tint="?attr/colorOnSurface" />
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        app:srcCompat="@drawable/icon_action_edit"
+                                        app:tint="?attr/colorOnSurface" />
+
+                                </LinearLayout>
 
                             </androidx.cardview.widget.CardView>
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/overlayFavourite"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
                                 android:layout_gravity="center_horizontal"
                                 app:cardBackgroundColor="#00000000"
-                                app:cardCornerRadius="20dp"
+                                app:cardCornerRadius="10dp"
                                 app:cardElevation="0dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintLeft_toRightOf="@+id/overlayEdit"
                                 app:layout_constraintRight_toLeftOf="@+id/overlayTrash"
-                                app:layout_constraintTop_toTopOf="parent">
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintWidth_max="70dp"
+                                app:layout_constraintWidth_min="40dp">
 
-                                <ImageView
-                                    android:id="@+id/overlayFavouriteImage"
+                                <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="?attr/selectableItemBackground"
-                                    android:padding="8dp"
-                                    app:srcCompat="@drawable/icon_action_favourite_on"
-                                    app:tint="?attr/colorOnSurface" />
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:id="@+id/overlayFavouriteImage"
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        app:srcCompat="@drawable/icon_action_favourite_on"
+                                        app:tint="?attr/colorOnSurface" />
+
+                                </LinearLayout>
 
                             </androidx.cardview.widget.CardView>
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/overlayTrash"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
                                 android:layout_gravity="center_horizontal"
                                 app:cardBackgroundColor="#00000000"
-                                app:cardCornerRadius="20dp"
+                                app:cardCornerRadius="10dp"
                                 app:cardElevation="0dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintLeft_toRightOf="@+id/overlayFavourite"
                                 app:layout_constraintRight_toLeftOf="@+id/overlayOptions"
-                                app:layout_constraintTop_toTopOf="parent">
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintWidth_max="70dp"
+                                app:layout_constraintWidth_min="40dp">
 
-                                <ImageView
-                                    android:id="@+id/overlayTrashImage"
+                                <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="?attr/selectableItemBackground"
-                                    android:padding="8dp"
-                                    app:srcCompat="@drawable/icon_action_trash"
-                                    app:tint="?attr/colorOnSurface" />
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:id="@+id/overlayTrashImage"
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        app:srcCompat="@drawable/icon_action_trash"
+                                        app:tint="?attr/colorOnSurface" />
+
+                                </LinearLayout>
 
                             </androidx.cardview.widget.CardView>
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/overlayOptions"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
                                 android:layout_gravity="center_horizontal"
                                 app:cardBackgroundColor="#00000000"
-                                app:cardCornerRadius="20dp"
+                                app:cardCornerRadius="10dp"
                                 app:cardElevation="0dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintLeft_toRightOf="@+id/overlayTrash"
                                 app:layout_constraintRight_toRightOf="parent"
-                                app:layout_constraintTop_toTopOf="parent">
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintWidth_max="70dp"
+                                app:layout_constraintWidth_min="40dp">
 
-                                <ImageView
+                                <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="?attr/selectableItemBackground"
-                                    android:padding="8dp"
-                                    app:srcCompat="@drawable/icon_more"
-                                    app:tint="?attr/colorOnSurface" />
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        app:srcCompat="@drawable/icon_more"
+                                        app:tint="?attr/colorOnSurface" />
+
+                                </LinearLayout>
 
                             </androidx.cardview.widget.CardView>
 
