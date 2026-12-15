@@ -114,6 +114,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         json.put(StoragePairs.ALBUM_ITEMS_PER_ROW.key, Storage.getInt(StoragePairs.ALBUM_ITEMS_PER_ROW))
         json.put(StoragePairs.ALBUM_SHOW_MISSING_METADATA_ICON.key, Storage.getBool(StoragePairs.ALBUM_SHOW_MISSING_METADATA_ICON))
         json.put(StoragePairs.ALBUM_SEARCH_METHOD.key, Storage.getString(StoragePairs.ALBUM_SEARCH_METHOD))
+        json.put(StoragePairs.ALBUM_DESELECT_ON_ACTION.key, Storage.getBool(StoragePairs.ALBUM_DESELECT_ON_ACTION))
 
         //Video player
         json.put(StoragePairs.VIDEO_LOOP.key, Storage.getBool(StoragePairs.VIDEO_LOOP))
@@ -213,6 +214,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
         loadStringSettingFromJson(json, StoragePairs.ALBUM_SEARCH_METHOD.key) { value ->
             Storage.putString(StoragePairs.ALBUM_SEARCH_METHOD, value)
+        }
+        loadBoolSettingFromJson(json, StoragePairs.ALBUM_DESELECT_ON_ACTION.key) { value ->
+            albumDeselectOnAction = value
+            Storage.putBool(StoragePairs.ALBUM_DESELECT_ON_ACTION, value)
         }
 
         //Video player (these settings get loaded in video activity)
