@@ -64,7 +64,6 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.text.Normalizer
 import java.text.NumberFormat
-import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
@@ -72,7 +71,6 @@ import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.round
-import kotlin.text.format
 
 object Orion {
 
@@ -1027,6 +1025,9 @@ object Orion {
             controller.hide(WindowInsetsCompat.Type.systemBars())
         }
     }
+
+    //Lists
+    fun <T> MutableSet<T>.set(element: T, isPresent: Boolean): Boolean = if (isPresent) add(element) else remove(element)
 
     //Text
     private val REGEX_MARKS = Regex("\\p{M}")

@@ -36,6 +36,8 @@ import com.botpa.turbophotos.gallery.PermissionType
 import com.botpa.turbophotos.gallery.actions.ActionResult
 import com.botpa.turbophotos.gallery.views.ZoomableLayout
 import com.botpa.turbophotos.screens.video.VideoActivity
+import com.botpa.turbophotos.screens.viewer.overlay.OverlayShortcut
+import com.botpa.turbophotos.screens.viewer.overlay.ShortcutsHelper
 import com.botpa.turbophotos.screens.viewer.properties.PropertiesDrawer
 import com.botpa.turbophotos.util.Orion
 import com.botpa.turbophotos.util.Storage
@@ -43,14 +45,17 @@ import com.botpa.turbophotos.util.Storage
 @SuppressLint("SetTextI18n", "NotifyDataSetChanged")
 class ViewerActivity : BaseActivity() {
 
-     /*$    /$$ /$$
-    | $$   | $$|__/
-    | $$   | $$ /$$  /$$$$$$  /$$  /$$  /$$  /$$$$$$   /$$$$$$
-    |  $$ / $$/| $$ /$$__  $$| $$ | $$ | $$ /$$__  $$ /$$__  $$
-     \  $$ $$/ | $$| $$$$$$$$| $$ | $$ | $$| $$$$$$$$| $$  \__/
-      \  $$$/  | $$| $$_____/| $$ | $$ | $$| $$_____/| $$
-       \  $/   | $$|  $$$$$$$|  $$$$$/$$$$/|  $$$$$$$| $$
-        \_/    |__/ \_______/ \_____/\___/  \_______/|_*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override val permissions: List<PermissionType> = listOf(PermissionType.Storage, PermissionType.Media)
@@ -69,6 +74,15 @@ class ViewerActivity : BaseActivity() {
     //Events
     private val onAction = ActionEvent { action -> this.manageAction(action) }
 
+    /*$    /$$ /$$
+   | $$   | $$|__/
+   | $$   | $$ /$$  /$$$$$$  /$$  /$$  /$$  /$$$$$$   /$$$$$$
+   |  $$ / $$/| $$ /$$__  $$| $$ | $$ | $$ /$$__  $$ /$$__  $$
+    \  $$ $$/ | $$| $$$$$$$$| $$ | $$ | $$| $$$$$$$$| $$  \__/
+     \  $$$/  | $$| $$_____/| $$ | $$ | $$| $$_____/| $$
+      \  $/   | $$|  $$$$$$$|  $$$$$/$$$$/|  $$$$$$$| $$
+       \_/    |__/ \_______/ \_____/\___/  \_______/|_*/
+
     //List
     private lateinit var viewerLayoutManager: ViewerLayoutManager
     private lateinit var viewerAdapter: ViewerAdapter
@@ -80,15 +94,27 @@ class ViewerActivity : BaseActivity() {
     private var currentIndexInViewer = -1
 
     private var useInternalVideoPlayer: Boolean = true
-    private var showProperties: Boolean = true
-    private var showShare: Boolean = false
-    private var showEdit: Boolean = false
-    private var showFavourite: Boolean = false
-    private var showTrash: Boolean = false
 
     private lateinit var currentItem: Item
 
     private lateinit var viewerList: RecyclerView
+
+    //Overlay
+    private lateinit var overlayLayout: View
+    private lateinit var overlayTitle: TextView
+    private lateinit var overlayIsFavourite: View
+
+    //Overlay shortcuts
+    private var shortcutsHelper: ShortcutsHelper = ShortcutsHelper()
+
+    private lateinit var overlayInfo: View
+    private lateinit var overlayEdit: View
+    private lateinit var overlayShare: View
+    private lateinit var overlayFavourite: View
+    private lateinit var overlayFavouriteImage: ImageView
+    private lateinit var overlayTrash: View
+    private lateinit var overlayTrashImage: ImageView
+    private lateinit var overlayOptions: View
 
       /*$$$$$              /$$     /$$
      /$$__  $$            | $$    |__/
@@ -119,40 +145,19 @@ class ViewerActivity : BaseActivity() {
     private lateinit var optionRestore: OptionsItem
     private lateinit var optionDelete: OptionsItem
 
-      /*$$$$$    /$$     /$$
-     /$$__  $$  | $$    | $$
-    | $$  \ $$ /$$$$$$  | $$$$$$$   /$$$$$$   /$$$$$$
-    | $$  | $$|_  $$_/  | $$__  $$ /$$__  $$ /$$__  $$
-    | $$  | $$  | $$    | $$  \ $$| $$$$$$$$| $$  \__/
-    | $$  | $$  | $$ /$$| $$  | $$| $$_____/| $$
-    |  $$$$$$/  |  $$$$/| $$  | $$|  $$$$$$$| $$
-     \______/    \___/  |__/  |__/ \_______/|_*/
-
-    //Views (overlay)
-    private lateinit var overlayLayout: View
-    private lateinit var overlayTitle: TextView
-    private lateinit var overlayIsFavourite: View
-
-    //Views (overlay shortcuts & options)
-    private lateinit var overlayInfo: View
-    private lateinit var overlayEdit: View
-    private lateinit var overlayShare: View
-    private lateinit var overlayFavourite: View
-    private lateinit var overlayFavouriteImage: ImageView
-    private lateinit var overlayTrash: View
-    private lateinit var overlayTrashImage: ImageView
-    private lateinit var overlayOptions: View
 
 
-
-    /*$    /$$ /$$
-   | $$   | $$|__/
-   | $$   | $$ /$$  /$$$$$$  /$$  /$$  /$$  /$$$$$$   /$$$$$$
-   |  $$ / $$/| $$ /$$__  $$| $$ | $$ | $$ /$$__  $$ /$$__  $$
-    \  $$ $$/ | $$| $$$$$$$$| $$ | $$ | $$| $$$$$$$$| $$  \__/
-     \  $$$/  | $$| $$_____/| $$ | $$ | $$| $$_____/| $$
-      \  $/   | $$|  $$$$$$$|  $$$$$/$$$$/|  $$$$$$$| $$
-       \_/    |__/ \_______/ \_____/\___/  \_______/|_*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override fun onBeforeInitViews() {
@@ -360,13 +365,11 @@ class ViewerActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
 
-        //Update settings
+        //Update viewer settings
         useInternalVideoPlayer = Storage.getBool(StoragePairs.VIDEO_USE_INTERNAL_PLAYER)
-        showProperties = Storage.getBool(StoragePairs.VIEWER_SHOW_PROPERTIES)
-        showEdit = Storage.getBool(StoragePairs.VIEWER_SHOW_EDIT)
-        showShare = Storage.getBool(StoragePairs.VIEWER_SHOW_SHARE)
-        showFavourite = Storage.getBool(StoragePairs.VIEWER_SHOW_FAVOURITE)
-        showTrash = Storage.getBool(StoragePairs.VIEWER_SHOW_TRASH)
+
+        //Update overlay settings
+        shortcutsHelper.updateState()
 
         //Check for permissions
         if (!permissionManager.hasAllPermissions) {
@@ -451,14 +454,23 @@ class ViewerActivity : BaseActivity() {
         selectItem(newSelectedItemIndex)
     }
 
+     /*$    /$$ /$$
+    | $$   | $$|__/
+    | $$   | $$ /$$  /$$$$$$  /$$  /$$  /$$  /$$$$$$   /$$$$$$
+    |  $$ / $$/| $$ /$$__  $$| $$ | $$ | $$ /$$__  $$ /$$__  $$
+     \  $$ $$/ | $$| $$$$$$$$| $$ | $$ | $$| $$$$$$$$| $$  \__/
+      \  $$$/  | $$| $$_____/| $$ | $$ | $$| $$_____/| $$
+       \  $/   | $$|  $$$$$$$|  $$$$$/$$$$/|  $$$$$$$| $$
+        \_/    |__/ \_______/ \_____/\___/  \_______/|_*/
+
     //Viewer
     private fun initViewerList() {
-        //Init viewer layout manager
+        //Init layout manager
         viewerLayoutManager = ViewerLayoutManager(this)
         viewerLayoutManager.setOrientation(RecyclerView.HORIZONTAL)
         viewerList.setLayoutManager(viewerLayoutManager)
 
-        //Init viewer adapter
+        //Init adapter
         viewerAdapter = ViewerAdapter(this, viewerItems, true, 0)
         viewerList.setAdapter(viewerAdapter)
 
@@ -515,6 +527,7 @@ class ViewerActivity : BaseActivity() {
         })
     }
 
+    //Overlay
     private fun toggleOverlay(show: Boolean) {
         if (show) {
             //Show
@@ -530,11 +543,11 @@ class ViewerActivity : BaseActivity() {
     }
 
     private fun updateOverlayButtons() {
-        overlayInfo.visibility = if (showProperties) View.VISIBLE else View.GONE
-        overlayEdit.visibility = if (showEdit) View.VISIBLE else View.GONE
-        overlayShare.visibility = if (showShare) View.VISIBLE else View.GONE
-        overlayFavourite.visibility = if (showFavourite) View.VISIBLE else View.GONE
-        overlayTrash.visibility = if (showTrash) View.VISIBLE else View.GONE
+        overlayInfo.visibility = shortcutsHelper.visibilityOf(OverlayShortcut.Properties)
+        overlayEdit.visibility = shortcutsHelper.visibilityOf(OverlayShortcut.Edit)
+        overlayShare.visibility = shortcutsHelper.visibilityOf(OverlayShortcut.Share)
+        overlayFavourite.visibility = shortcutsHelper.visibilityOf(OverlayShortcut.Favourite)
+        overlayTrash.visibility = shortcutsHelper.visibilityOf(OverlayShortcut.Trash)
     }
 
     //Current item
@@ -625,9 +638,15 @@ class ViewerActivity : BaseActivity() {
             //Viewing external file
             if (!isTrashed) {
                 options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
-                    if (!showProperties) add(optionProperties)
-                    if (!showEdit) add(optionEdit)
-                    if (!showShare) add(optionShare)
+                    if (!shortcutsHelper.hasProperties) {
+                        add(optionProperties)
+                    }
+                    if (!shortcutsHelper.hasEdit) {
+                        add(optionEdit)
+                    }
+                    if (!shortcutsHelper.hasShare) {
+                        add(optionShare)
+                    }
                     add(optionSetAs)
                     add(optionPiP)
                 }))
@@ -636,15 +655,21 @@ class ViewerActivity : BaseActivity() {
             //Viewing gallery items
             if (!isTrashed) {
                 options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
-                    if (!showProperties) add(optionProperties)
+                    if (!shortcutsHelper.hasProperties) {
+                        add(optionProperties)
+                    }
                     add(optionRename)
-                    if (!showEdit) add(optionEdit)
-                    if (!showShare) add(optionShare)
+                    if (!shortcutsHelper.hasEdit) {
+                        add(optionEdit)
+                    }
+                    if (!shortcutsHelper.hasShare) {
+                        add(optionShare)
+                    }
                     add(optionSetAs)
                     add(optionPiP)
                 }))
                 options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
-                    if (!showFavourite) {
+                    if (!shortcutsHelper.hasFavourite) {
                         if (isFavourite) {
                             add(optionUnfavourite)
                         } else {

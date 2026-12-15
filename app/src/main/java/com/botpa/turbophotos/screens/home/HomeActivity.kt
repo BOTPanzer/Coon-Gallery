@@ -37,7 +37,6 @@ import com.botpa.turbophotos.gallery.actions.ActionResult
 import com.botpa.turbophotos.gallery.data.Album
 import com.botpa.turbophotos.gallery.data.SortDirection
 import com.botpa.turbophotos.gallery.data.SortMethod
-import com.botpa.turbophotos.gallery.modals.ReorderableDrawer
 import com.botpa.turbophotos.gallery.modals.UpdateDialog
 import com.botpa.turbophotos.gallery.options.OptionsGroup
 import com.botpa.turbophotos.gallery.options.OptionsItem
@@ -48,10 +47,8 @@ import com.botpa.turbophotos.gallery.views.lists.GridListSeparator
 import com.botpa.turbophotos.gallery.views.lists.fastscroller.FastScroller
 import com.botpa.turbophotos.gallery.views.lists.fastscroller.FastScrollerBuilder
 import com.botpa.turbophotos.screens.album.AlbumActivity
-import com.botpa.turbophotos.screens.album.DragSelectTouchListener
 import com.botpa.turbophotos.screens.home.filters.FiltersDialog
 import com.botpa.turbophotos.screens.home.filters.FiltersItem
-import com.botpa.turbophotos.screens.home.pins.PinsAdapter
 import com.botpa.turbophotos.screens.home.pins.ReorderPinsDrawer
 import com.botpa.turbophotos.screens.home.sorting.SortingDialog
 import com.botpa.turbophotos.screens.home.sorting.SortingItem
@@ -66,14 +63,17 @@ import java.io.File
 @SuppressLint("SetTextI18n", "NotifyDataSetChanged")
 class HomeActivity : BaseActivity() {
 
-     /*$   /$$
-    | $$  | $$
-    | $$  | $$  /$$$$$$  /$$$$$$/$$$$   /$$$$$$
-    | $$$$$$$$ /$$__  $$| $$_  $$_  $$ /$$__  $$
-    | $$__  $$| $$  \ $$| $$ \ $$ \ $$| $$$$$$$$
-    | $$  | $$| $$  | $$| $$ | $$ | $$| $$_____/
-    | $$  | $$|  $$$$$$/| $$ | $$ | $$|  $$$$$$$
-    |__/  |__/ \______/ |__/ |__/ |__/ \______*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override val permissions: List<PermissionType> = listOf(PermissionType.Storage, PermissionType.Media)
@@ -107,6 +107,15 @@ class HomeActivity : BaseActivity() {
     //Events
     private val onRefresh = RefreshEvent { updated -> this.manageRefresh(updated) }
     private val onAction = ActionEvent { action -> this.manageAction(action) }
+
+     /*$   /$$
+    | $$  | $$
+    | $$  | $$  /$$$$$$  /$$$$$$/$$$$   /$$$$$$
+    | $$$$$$$$ /$$__  $$| $$_  $$_  $$ /$$__  $$
+    | $$__  $$| $$  \ $$| $$ \ $$ \ $$| $$$$$$$$
+    | $$  | $$| $$  | $$| $$ | $$ | $$| $$_____/
+    | $$  | $$|  $$$$$$/| $$ | $$ | $$|  $$$$$$$
+    |__/  |__/ \______/ |__/ |__/ |__/ \______*/
 
     //Item picker for external apps
     private var isPicking = false //An app requested to pick an item
@@ -187,14 +196,17 @@ class HomeActivity : BaseActivity() {
 
 
 
-     /*$   /$$
-    | $$  | $$
-    | $$  | $$  /$$$$$$  /$$$$$$/$$$$   /$$$$$$
-    | $$$$$$$$ /$$__  $$| $$_  $$_  $$ /$$__  $$
-    | $$__  $$| $$  \ $$| $$ \ $$ \ $$| $$$$$$$$
-    | $$  | $$| $$  | $$| $$ | $$ | $$| $$_____/
-    | $$  | $$|  $$$$$$/| $$ | $$ | $$|  $$$$$$$
-    |__/  |__/ \______/ |__/ |__/ |__/ \______*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override fun onBeforeInitViews() {
@@ -578,6 +590,15 @@ class HomeActivity : BaseActivity() {
         }
     }
 
+     /*$   /$$
+    | $$  | $$
+    | $$  | $$  /$$$$$$  /$$$$$$/$$$$   /$$$$$$
+    | $$$$$$$$ /$$__  $$| $$_  $$_  $$ /$$__  $$
+    | $$__  $$| $$  \ $$| $$ \ $$ \ $$| $$$$$$$$
+    | $$  | $$| $$  | $$| $$ | $$ | $$| $$_____/
+    | $$  | $$|  $$$$$$/| $$ | $$ | $$|  $$$$$$$
+    |__/  |__/ \______/ |__/ |__/ |__/ \______*/
+
     //Home
     private fun initHomeList() {
         //Init home layout manager
@@ -727,6 +748,35 @@ class HomeActivity : BaseActivity() {
         Storage.putStringList(StoragePairs.HOME_PINNED_ITEMS.key, items)
     }
 
+    //List grid
+    private val portraitListItemsPerRow: Int get() {
+        return Storage.getInt(StoragePairs.HOME_ITEMS_PER_ROW)
+    }
+
+    private val listItemsPerRow: Int get() {
+        //Check if in horizontal orientation
+        val isHorizontal = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+        //Get portrait aspect ratio
+        val metrics = resources.displayMetrics
+        val ratio = (metrics.widthPixels.toFloat() / metrics.heightPixels.toFloat())
+
+        //Get portrait items per row
+        val itemsPerRow = portraitListItemsPerRow
+
+        //Return items per row for current orientation
+        return if (isHorizontal) (itemsPerRow * ratio).toInt() else itemsPerRow
+    }
+
+    private fun updateListItemsPerRow() {
+        val newItemsPerRow = listItemsPerRow
+        if (homeLayoutManager.spanCount != newItemsPerRow) {
+            homeLayoutManager.setSpanCount(newItemsPerRow)
+            homeDecorator.spanCount = newItemsPerRow
+            homeList.invalidateItemDecorations()
+        }
+    }
+
       /*$$$$$              /$$     /$$
      /$$__  $$            | $$    |__/
     | $$  \ $$  /$$$$$$  /$$$$$$   /$$  /$$$$$$  /$$$$$$$   /$$$$$$$
@@ -758,35 +808,6 @@ class HomeActivity : BaseActivity() {
     | $$  | $$  | $$ /$$| $$  | $$| $$_____/| $$
     |  $$$$$$/  |  $$$$/| $$  | $$|  $$$$$$$| $$
      \______/    \___/  |__/  |__/ \_______/|_*/
-
-    //List grid
-    private val portraitListItemsPerRow: Int get() {
-        return Storage.getInt(StoragePairs.HOME_ITEMS_PER_ROW)
-    }
-
-    private val listItemsPerRow: Int get() {
-        //Check if in horizontal orientation
-        val isHorizontal = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-
-        //Get portrait aspect ratio
-        val metrics = resources.displayMetrics
-        val ratio = (metrics.widthPixels.toFloat() / metrics.heightPixels.toFloat())
-
-        //Get portrait items per row
-        val itemsPerRow = portraitListItemsPerRow
-
-        //Return items per row for current orientation
-        return if (isHorizontal) (itemsPerRow * ratio).toInt() else itemsPerRow
-    }
-
-    private fun updateListItemsPerRow() {
-        val newItemsPerRow = listItemsPerRow
-        if (homeLayoutManager.spanCount != newItemsPerRow) {
-            homeLayoutManager.setSpanCount(newItemsPerRow)
-            homeDecorator.spanCount = newItemsPerRow
-            homeList.invalidateItemDecorations()
-        }
-    }
 
     //Navbar
     private fun updateNavbarTitle() {

@@ -76,14 +76,17 @@ import kotlin.math.min
 @SuppressLint("SetTextI18n", "NotifyDataSetChanged", "DefaultLocale")
 class VideoActivity : BaseActivity() {
 
-     /*$    /$$ /$$       /$$
-    | $$   | $$|__/      | $$
-    | $$   | $$ /$$  /$$$$$$$  /$$$$$$   /$$$$$$
-    |  $$ / $$/| $$ /$$__  $$ /$$__  $$ /$$__  $$
-     \  $$ $$/ | $$| $$  | $$| $$$$$$$$| $$  \ $$
-      \  $$$/  | $$| $$  | $$| $$_____/| $$  | $$
-       \  $/   | $$|  $$$$$$$|  $$$$$$$|  $$$$$$/
-        \_/    |__/ \_______/ \_______/ \_____*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override val permissions: List<PermissionType> = listOf(PermissionType.Media, PermissionType.Notifications)
@@ -92,6 +95,14 @@ class VideoActivity : BaseActivity() {
     private val handler = Handler(Looper.getMainLooper())
 
     private var isInit = false
+
+    companion object {
+        //Notifications
+        private const val NOTIFICATION_ID = 111
+        private const val NOTIFICATION_CHANNEL_ID = "video_player"
+        private const val NOTIFICATION_CHANNEL_NAME = "Video player"
+        private const val NOTIFICATION_BROADCAST_ID = "video_player_notification_broadcast"
+    }
 
     //Permissions
     private val requestPermissionMedia = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted: Map<String, Boolean> ->
@@ -102,6 +113,15 @@ class VideoActivity : BaseActivity() {
         permissionManager.notifyPermissionChanged(PermissionType.Notifications)
         checkPermissions()
     }
+
+     /*$    /$$ /$$       /$$
+    | $$   | $$|__/      | $$
+    | $$   | $$ /$$  /$$$$$$$  /$$$$$$   /$$$$$$
+    |  $$ / $$/| $$ /$$__  $$ /$$__  $$ /$$__  $$
+     \  $$ $$/ | $$| $$  | $$| $$$$$$$$| $$  \ $$
+      \  $$$/  | $$| $$  | $$| $$_____/| $$  | $$
+       \  $/   | $$|  $$$$$$$|  $$$$$$$|  $$$$$$/
+        \_/    |__/ \_______/ \_______/ \_____*/
 
     //Player
     private lateinit var player: ExoPlayer
@@ -142,7 +162,17 @@ class VideoActivity : BaseActivity() {
 
     private var isNotificationInit: Boolean = false
 
-    //Indicators (loading & time skip)
+    //Overlay
+    private lateinit var overlayLayout: View
+    private lateinit var overlayTitle: TextView
+    private lateinit var overlayLoop: MaterialButton
+    private lateinit var overlayPlay: MaterialButton
+    private lateinit var overlayOptions: MaterialButton
+    private lateinit var overlayTimeSlider: Slider
+    private lateinit var overlayTimeCurrent: TextView
+    private lateinit var overlayTimeDuration: TextView
+
+    //Overlay indicators (loading & time skip)
     private val showLoadingIndicator = Runnable {
         loadingIndicator.visibility = View.VISIBLE
     }
@@ -175,35 +205,19 @@ class VideoActivity : BaseActivity() {
     private lateinit var optionSubtitles: OptionsItem
     private lateinit var optionAudio: OptionsItem
 
-      /*$$$$$    /$$     /$$
-     /$$__  $$  | $$    | $$
-    | $$  \ $$ /$$$$$$  | $$$$$$$   /$$$$$$   /$$$$$$
-    | $$  | $$|_  $$_/  | $$__  $$ /$$__  $$ /$$__  $$
-    | $$  | $$  | $$    | $$  \ $$| $$$$$$$$| $$  \__/
-    | $$  | $$  | $$ /$$| $$  | $$| $$_____/| $$
-    |  $$$$$$/  |  $$$$/| $$  | $$|  $$$$$$$| $$
-     \______/    \___/  |__/  |__/ \_______/|_*/
-
-    //Views (overlay)
-    private lateinit var overlayLayout: View
-    private lateinit var overlayTitle: TextView
-    private lateinit var overlayLoop: MaterialButton
-    private lateinit var overlayPlay: MaterialButton
-    private lateinit var overlayOptions: MaterialButton
-    private lateinit var overlayTimeSlider: Slider
-    private lateinit var overlayTimeCurrent: TextView
-    private lateinit var overlayTimeDuration: TextView
 
 
-
-     /*$    /$$ /$$       /$$
-    | $$   | $$|__/      | $$
-    | $$   | $$ /$$  /$$$$$$$  /$$$$$$   /$$$$$$
-    |  $$ / $$/| $$ /$$__  $$ /$$__  $$ /$$__  $$
-     \  $$ $$/ | $$| $$  | $$| $$$$$$$$| $$  \ $$
-      \  $$$/  | $$| $$  | $$| $$_____/| $$  | $$
-       \  $/   | $$|  $$$$$$$|  $$$$$$$|  $$$$$$/
-        \_/    |__/ \_______/ \_______/ \_____*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override fun onBeforeInitViews() {
@@ -488,6 +502,15 @@ class VideoActivity : BaseActivity() {
         //Play uri
         playMedia(uri, getNameFromUri(uri))
     }
+
+     /*$    /$$ /$$       /$$
+    | $$   | $$|__/      | $$
+    | $$   | $$ /$$  /$$$$$$$  /$$$$$$   /$$$$$$
+    |  $$ / $$/| $$ /$$__  $$ /$$__  $$ /$$__  $$
+     \  $$ $$/ | $$| $$  | $$| $$$$$$$$| $$  \ $$
+      \  $$$/  | $$| $$  | $$| $$_____/| $$  | $$
+       \  $/   | $$|  $$$$$$$|  $$$$$$$|  $$$$$$/
+        \_/    |__/ \_______/ \_______/ \_____*/
 
     //Components
     private fun initPlayer() {
@@ -1009,17 +1032,6 @@ class VideoActivity : BaseActivity() {
         val minutes = totalSeconds / 60
         val seconds = totalSeconds % 60
         return String.format("%02d:%02d", minutes, seconds)
-    }
-
-    //Static
-    companion object {
-
-        //Notifications
-        private const val NOTIFICATION_ID = 111
-        private const val NOTIFICATION_CHANNEL_ID = "video_player"
-        private const val NOTIFICATION_CHANNEL_NAME = "Video player"
-        private const val NOTIFICATION_BROADCAST_ID = "video_player_notification_broadcast"
-
     }
 
 }

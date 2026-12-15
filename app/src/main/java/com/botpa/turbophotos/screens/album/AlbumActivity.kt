@@ -1,11 +1,9 @@
 package com.botpa.turbophotos.screens.album
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.view.KeyEvent
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
@@ -52,14 +50,17 @@ import com.scwang.smart.refresh.layout.SmartRefreshLayout
 @SuppressLint("SetTextI18n", "NotifyDataSetChanged")
 class AlbumActivity : BaseActivity() {
 
-      /*$$$$$  /$$ /$$
-     /$$__  $$| $$| $$
-    | $$  \ $$| $$| $$$$$$$  /$$   /$$ /$$$$$$/$$$$
-    | $$$$$$$$| $$| $$__  $$| $$  | $$| $$_  $$_  $$
-    | $$__  $$| $$| $$  \ $$| $$  | $$| $$ \ $$ \ $$
-    | $$  | $$| $$| $$  | $$| $$  | $$| $$ | $$ | $$
-    | $$  | $$| $$| $$$$$$$/|  $$$$$$/| $$ | $$ | $$
-    |__/  |__/|__/|_______/  \______/ |__/ |__/ |_*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override val permissions: List<PermissionType> = listOf(PermissionType.Storage, PermissionType.Media)
@@ -81,6 +82,15 @@ class AlbumActivity : BaseActivity() {
     //Events
     private val onRefresh = RefreshEvent { updated -> this.manageRefresh(updated) }
     private val onAction = ActionEvent { action -> this.manageAction(action) }
+
+      /*$$$$$  /$$ /$$
+     /$$__  $$| $$| $$
+    | $$  \ $$| $$| $$$$$$$  /$$   /$$ /$$$$$$/$$$$
+    | $$$$$$$$| $$| $$__  $$| $$  | $$| $$_  $$_  $$
+    | $$__  $$| $$| $$  \ $$| $$  | $$| $$ \ $$ \ $$
+    | $$  | $$| $$| $$  | $$| $$  | $$| $$ | $$ | $$
+    | $$  | $$| $$| $$$$$$$/|  $$$$$$/| $$ | $$ | $$
+    |__/  |__/|__/|_______/  \______/ |__/ |__/ |_*/
 
     //Item picker for external apps
     private var isPicking = false //An app requested to pick an item
@@ -205,14 +215,17 @@ class AlbumActivity : BaseActivity() {
 
 
 
-      /*$$$$$  /$$ /$$
-     /$$__  $$| $$| $$
-    | $$  \ $$| $$| $$$$$$$  /$$   /$$ /$$$$$$/$$$$
-    | $$$$$$$$| $$| $$__  $$| $$  | $$| $$_  $$_  $$
-    | $$__  $$| $$| $$  \ $$| $$  | $$| $$ \ $$ \ $$
-    | $$  | $$| $$| $$  | $$| $$  | $$| $$ | $$ | $$
-    | $$  | $$| $$| $$$$$$$/|  $$$$$$/| $$ | $$ | $$
-    |__/  |__/|__/|_______/  \______/ |__/ |__/ |_*/
+      /*$$$$$              /$$     /$$            /$$   /$$
+     /$$__  $$            | $$    |__/           |__/  | $$
+    | $$  \ $$  /$$$$$$$ /$$$$$$   /$$ /$$    /$$ /$$ /$$$$$$   /$$   /$$
+    | $$$$$$$$ /$$_____/|_  $$_/  | $$|  $$  /$$/| $$|_  $$_/  | $$  | $$
+    | $$__  $$| $$        | $$    | $$ \  $$/$$/ | $$  | $$    | $$  | $$
+    | $$  | $$| $$        | $$ /$$| $$  \  $$$/  | $$  | $$ /$$| $$  | $$
+    | $$  | $$|  $$$$$$$  |  $$$$/| $$   \  $/   | $$  |  $$$$/|  $$$$$$$
+    |__/  |__/ \_______/   \___/  |__/    \_/    |__/   \___/   \____  $$
+                                                                /$$  | $$
+                                                               |  $$$$$$/
+                                                                \_____*/
 
     //Activity
     override fun onBeforeInitViews() {
@@ -669,6 +682,15 @@ class AlbumActivity : BaseActivity() {
         }
     }
 
+      /*$$$$$  /$$ /$$
+     /$$__  $$| $$| $$
+    | $$  \ $$| $$| $$$$$$$  /$$   /$$ /$$$$$$/$$$$
+    | $$$$$$$$| $$| $$__  $$| $$  | $$| $$_  $$_  $$
+    | $$__  $$| $$| $$  \ $$| $$  | $$| $$ \ $$ \ $$
+    | $$  | $$| $$| $$  | $$| $$  | $$| $$ | $$ | $$
+    | $$  | $$| $$| $$$$$$$/|  $$$$$$/| $$ | $$ | $$
+    |__/  |__/|__/|_______/  \______/ |__/ |__/ |_*/
+
     //Album
     private fun initAlbumList() {
         //Init album layout manager
@@ -744,60 +766,6 @@ class AlbumActivity : BaseActivity() {
         }
     }
 
-      /*$$$$$              /$$     /$$
-     /$$__  $$            | $$    |__/
-    | $$  \ $$  /$$$$$$  /$$$$$$   /$$  /$$$$$$  /$$$$$$$   /$$$$$$$
-    | $$  | $$ /$$__  $$|_  $$_/  | $$ /$$__  $$| $$__  $$ /$$_____/
-    | $$  | $$| $$  \ $$  | $$    | $$| $$  \ $$| $$  \ $$|  $$$$$$
-    | $$  | $$| $$  | $$  | $$ /$$| $$| $$  | $$| $$  | $$ \____  $$
-    |  $$$$$$/| $$$$$$$/  |  $$$$/| $$|  $$$$$$/| $$  | $$ /$$$$$$$/
-     \______/ | $$____/    \___/  |__/ \______/ |__/  |__/|_______/
-              | $$
-              | $$
-              |_*/
-
-    private fun onUpdateOptions() {
-        //Get state info
-        val isSelecting = selectedIndexes.isNotEmpty()
-        val isSelectingSingle = selectedIndexes.size == 1
-
-        //Update options list
-        if (!inTrash) {
-            options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
-                if (isSelectingSingle) add(optionRename)
-                if (isSelectingSingle) add(optionEdit)
-                if (isSelecting) add(optionShare)
-                if (isSelectingSingle) add(optionSetAs)
-                if (isSelectingSingle && searchHelper.isFiltered) add(optionJumpTo)
-            }))
-            options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
-                if (selectedIndexes.all { gallery.items[it].isFavourite }) {
-                    add(optionUnfavourite)
-                } else if (selectedIndexes.all { !gallery.items[it].isFavourite }) {
-                    add(optionFavourite)
-                }
-                if (isSelecting) add(optionMove)
-                if (isSelecting) add(optionCopy)
-            }))
-        }
-        options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
-            if (!inTrash && isSelecting) add(optionTrash)
-            if (inTrash && isSelecting) add(optionRestore)
-            if (inTrash && !isSelecting) add(optionRestoreAll)
-            if (isSelecting) add(optionDelete)
-            if (inTrash && !isSelecting) add(optionDeleteAll)
-        }))
-    }
-
-      /*$$$$$    /$$     /$$
-     /$$__  $$  | $$    | $$
-    | $$  \ $$ /$$$$$$  | $$$$$$$   /$$$$$$   /$$$$$$
-    | $$  | $$|_  $$_/  | $$__  $$ /$$__  $$ /$$__  $$
-    | $$  | $$  | $$    | $$  \ $$| $$$$$$$$| $$  \__/
-    | $$  | $$  | $$ /$$| $$  | $$| $$_____/| $$
-    |  $$$$$$/  |  $$$$/| $$  | $$|  $$$$$$$| $$
-     \______/    \___/  |__/  |__/ \_______/|_*/
-
     //Selection
     private fun getSelectedItems(): Array<Item> {
         val selectedFiles = ArrayList<Item>(selectedIndexes.size)
@@ -805,99 +773,6 @@ class AlbumActivity : BaseActivity() {
         return selectedFiles.toTypedArray<Item>()
     }
 
-    //List grid
-    private val portraitListItemsPerRow: Int get() {
-        return Storage.getInt(StoragePairs.ALBUM_ITEMS_PER_ROW)
-    }
-
-    private val listItemsPerRow: Int get() {
-        //Check if in horizontal orientation
-        val isHorizontal = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-
-        //Get portrait aspect ratio
-        val metrics = resources.displayMetrics
-        val ratio = (metrics.widthPixels.toFloat() / metrics.heightPixels.toFloat())
-
-        //Get portrait items per row
-        val itemsPerRow = portraitListItemsPerRow
-
-        //Return items per row for current orientation
-        return if (isHorizontal) (itemsPerRow * ratio).toInt() else itemsPerRow
-    }
-
-    private fun updateListItemsPerRow() {
-        val newItemsPerRow = listItemsPerRow
-        if (albumLayoutManager.spanCount == newItemsPerRow) return
-
-        val anchor = findAnchorItem()
-
-        albumLayoutManager.spanCount = newItemsPerRow
-        albumDecorator.spanCount = newItemsPerRow
-        albumList.invalidateItemDecorations()
-
-        if (anchor != null) {
-            albumLayoutManager.scrollToPositionWithOffset(anchor.position, anchor.topOffset)
-        }
-    }
-
-    private data class AnchorInfo(val position: Int, val topOffset: Int)
-
-    private fun findAnchorItem(): AnchorInfo? {
-        val firstVisible = albumLayoutManager.findFirstVisibleItemPosition()
-        val lastVisible = albumLayoutManager.findLastVisibleItemPosition()
-        if (firstVisible == RecyclerView.NO_POSITION || lastVisible < firstVisible) {
-            return null
-        }
-
-        //Prefer the first visible non-header item so a photo stays anchored rather than a section header
-        for (pos in firstVisible..lastVisible) {
-            if (albumAdapter.getItemViewType(pos) != 0) {
-                val view = albumLayoutManager.findViewByPosition(pos)
-                if (view != null) {
-                    return AnchorInfo(pos, view.top)
-                }
-            }
-        }
-
-        //Fallback to first visible item if only a header is visible
-        val fallbackView = albumLayoutManager.findViewByPosition(firstVisible) ?: return null
-        return AnchorInfo(firstVisible, fallbackView.top)
-    }
-
-    //Navbar
-    private fun updateNavbarTitle() {
-        //Toggle text visibility
-        val isTitleVisible = selectedIndexes.isNotEmpty()
-        navbarTitle.visibility = if (isTitleVisible) View.VISIBLE else View.GONE
-        if (!isTitleVisible) return
-
-        //Update title
-        navbarTitle.text = getString(if (selectedIndexes.size <= 1) R.string.album_loading_selection_item else R.string.album_loading_selection_items, selectedIndexes.size)
-    }
-
-    //Metadata
-    private fun loadMetadata(album: Album) {
-        //Start loading
-        isMetadataLoaded = false
-
-        //Load metadata
-        Thread {
-            //Load metadata
-            Library.loadMetadata(loadingIndicatorManager, album)
-
-            //Update items
-            runOnUiThread {
-                //Refresh album list (if missing metadata icons are enabled)
-                if (albumAdapter.showMissingMetadataIcon) albumAdapter.notifyDataSetChanged()
-
-                //Finish loading
-                loadingIndicatorManager.hide()
-                isMetadataLoaded = true
-            }
-        }.start()
-    }
-
-    //Selection
     private fun selectRange(range: IntProgression) {
         //Ignore if range is empty
         if (range.isEmpty()) return
@@ -986,6 +861,152 @@ class AlbumActivity : BaseActivity() {
 
         //Update navbar title
         updateNavbarTitle()
+    }
+
+    //List grid
+    private val portraitListItemsPerRow: Int get() {
+        return Storage.getInt(StoragePairs.ALBUM_ITEMS_PER_ROW)
+    }
+
+    private val listItemsPerRow: Int get() {
+        //Check if in horizontal orientation
+        val isHorizontal = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+        //Get portrait aspect ratio
+        val metrics = resources.displayMetrics
+        val ratio = (metrics.widthPixels.toFloat() / metrics.heightPixels.toFloat())
+
+        //Get portrait items per row
+        val itemsPerRow = portraitListItemsPerRow
+
+        //Return items per row for current orientation
+        return if (isHorizontal) (itemsPerRow * ratio).toInt() else itemsPerRow
+    }
+
+    private fun updateListItemsPerRow() {
+        val newItemsPerRow = listItemsPerRow
+        if (albumLayoutManager.spanCount == newItemsPerRow) return
+
+        val anchor = findAnchorItem()
+
+        albumLayoutManager.spanCount = newItemsPerRow
+        albumDecorator.spanCount = newItemsPerRow
+        albumList.invalidateItemDecorations()
+
+        if (anchor != null) {
+            albumLayoutManager.scrollToPositionWithOffset(anchor.position, anchor.topOffset)
+        }
+    }
+
+    private data class AnchorInfo(val position: Int, val topOffset: Int)
+
+    private fun findAnchorItem(): AnchorInfo? {
+        val firstVisible = albumLayoutManager.findFirstVisibleItemPosition()
+        val lastVisible = albumLayoutManager.findLastVisibleItemPosition()
+        if (firstVisible == RecyclerView.NO_POSITION || lastVisible < firstVisible) {
+            return null
+        }
+
+        //Prefer the first visible non-header item so a photo stays anchored rather than a section header
+        for (pos in firstVisible..lastVisible) {
+            if (albumAdapter.getItemViewType(pos) != 0) {
+                val view = albumLayoutManager.findViewByPosition(pos)
+                if (view != null) {
+                    return AnchorInfo(pos, view.top)
+                }
+            }
+        }
+
+        //Fallback to first visible item if only a header is visible
+        val fallbackView = albumLayoutManager.findViewByPosition(firstVisible) ?: return null
+        return AnchorInfo(firstVisible, fallbackView.top)
+    }
+
+      /*$$$$$              /$$     /$$
+     /$$__  $$            | $$    |__/
+    | $$  \ $$  /$$$$$$  /$$$$$$   /$$  /$$$$$$  /$$$$$$$   /$$$$$$$
+    | $$  | $$ /$$__  $$|_  $$_/  | $$ /$$__  $$| $$__  $$ /$$_____/
+    | $$  | $$| $$  \ $$  | $$    | $$| $$  \ $$| $$  \ $$|  $$$$$$
+    | $$  | $$| $$  | $$  | $$ /$$| $$| $$  | $$| $$  | $$ \____  $$
+    |  $$$$$$/| $$$$$$$/  |  $$$$/| $$|  $$$$$$/| $$  | $$ /$$$$$$$/
+     \______/ | $$____/    \___/  |__/ \______/ |__/  |__/|_______/
+              | $$
+              | $$
+              |_*/
+
+    private fun onUpdateOptions() {
+        //Get state info
+        val isSelecting = selectedIndexes.isNotEmpty()
+        val isSelectingSingle = selectedIndexes.size == 1
+
+        //Update options list
+        if (!inTrash) {
+            options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
+                if (isSelectingSingle) add(optionRename)
+                if (isSelectingSingle) add(optionEdit)
+                if (isSelecting) add(optionShare)
+                if (isSelectingSingle) add(optionSetAs)
+                if (isSelectingSingle && searchHelper.isFiltered) add(optionJumpTo)
+            }))
+            options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
+                if (selectedIndexes.all { gallery.items[it].isFavourite }) {
+                    add(optionUnfavourite)
+                } else if (selectedIndexes.all { !gallery.items[it].isFavourite }) {
+                    add(optionFavourite)
+                }
+                if (isSelecting) add(optionMove)
+                if (isSelecting) add(optionCopy)
+            }))
+        }
+        options.add(OptionsGroup(mutableListOf<OptionsItem>().apply {
+            if (!inTrash && isSelecting) add(optionTrash)
+            if (inTrash && isSelecting) add(optionRestore)
+            if (inTrash && !isSelecting) add(optionRestoreAll)
+            if (isSelecting) add(optionDelete)
+            if (inTrash && !isSelecting) add(optionDeleteAll)
+        }))
+    }
+
+      /*$$$$$    /$$     /$$
+     /$$__  $$  | $$    | $$
+    | $$  \ $$ /$$$$$$  | $$$$$$$   /$$$$$$   /$$$$$$
+    | $$  | $$|_  $$_/  | $$__  $$ /$$__  $$ /$$__  $$
+    | $$  | $$  | $$    | $$  \ $$| $$$$$$$$| $$  \__/
+    | $$  | $$  | $$ /$$| $$  | $$| $$_____/| $$
+    |  $$$$$$/  |  $$$$/| $$  | $$|  $$$$$$$| $$
+     \______/    \___/  |__/  |__/ \_______/|_*/
+
+    //Navbar
+    private fun updateNavbarTitle() {
+        //Toggle text visibility
+        val isTitleVisible = selectedIndexes.isNotEmpty()
+        navbarTitle.visibility = if (isTitleVisible) View.VISIBLE else View.GONE
+        if (!isTitleVisible) return
+
+        //Update title
+        navbarTitle.text = getString(if (selectedIndexes.size <= 1) R.string.album_loading_selection_item else R.string.album_loading_selection_items, selectedIndexes.size)
+    }
+
+    //Metadata
+    private fun loadMetadata(album: Album) {
+        //Start loading
+        isMetadataLoaded = false
+
+        //Load metadata
+        Thread {
+            //Load metadata
+            Library.loadMetadata(loadingIndicatorManager, album)
+
+            //Update items
+            runOnUiThread {
+                //Refresh album list (if missing metadata icons are enabled)
+                if (albumAdapter.showMissingMetadataIcon) albumAdapter.notifyDataSetChanged()
+
+                //Finish loading
+                loadingIndicatorManager.hide()
+                isMetadataLoaded = true
+            }
+        }.start()
     }
 
     //Items & search
