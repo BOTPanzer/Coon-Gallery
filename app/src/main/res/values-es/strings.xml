@@ -163,6 +163,8 @@
     <string name="settings_album_advanced_title">Avanzado</string>
     <string name="settings_album_advanced_metadata_title">Mostrar icono de ausencia de metadatos</string>
     <string name="settings_album_advanced_metadata_description">Mostrar un icono (?) en los elementos sin clave de metadatos si su álbum tiene metadatos.</string>
+    <string name="settings_album_deselect_on_action_title">Deseleccionar elementos tras una acción</string>
+    <string name="settings_album_deselect_on_action_description">Deselecciona elementos tras realizar una acción simple como editar o compartir.</string>
     <string name="settings_viewer_shortcuts_title">Accesos directos</string>
     <string name="settings_viewer_shortcuts_properties_title">Propiedades</string>
     <string name="settings_viewer_shortcuts_properties_description">Mostrar un acceso directo a propiedades en la parte inferior de la pantalla.</string>

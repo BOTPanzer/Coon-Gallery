@@ -92,8 +92,9 @@ class AlbumActivity : BaseActivity() {
     | $$  | $$| $$| $$$$$$$/|  $$$$$$/| $$ | $$ | $$
     |__/  |__/|__/|_______/  \______/ |__/ |__/ |_*/
 
-    //Item picker for external apps
+    //Info
     private var isPicking = false //An app requested to pick an item
+    private var albumDeselectOnAction = false
 
     //List
     private lateinit var albumLayoutManager: GridLayoutManager
@@ -471,11 +472,17 @@ class AlbumActivity : BaseActivity() {
 
             //Edit
             Library.editItem(this, gallery.get(selectedIndexes.iterator().next()))
+
+            //Deselect
+            if (albumDeselectOnAction) deselectAll()
         }
 
         optionShare = OptionsItem(R.drawable.icon_action_share, R.string.context_option_share) {
             //Share
             Library.shareItems(this, getSelectedItems())
+
+            //Deselect
+            if (albumDeselectOnAction) deselectAll()
         }
 
         optionSetAs = OptionsItem(R.drawable.icon_action_wallpaper, R.string.context_option_set) {
@@ -484,6 +491,9 @@ class AlbumActivity : BaseActivity() {
 
             //Set as
             Library.setItemAs(this, gallery.get(selectedIndexes.iterator().next()))
+
+            //Deselect
+            if (albumDeselectOnAction) deselectAll()
         }
 
         optionJumpTo = OptionsItem(R.drawable.icon_action_jump, R.string.context_option_jump) {
@@ -496,8 +506,10 @@ class AlbumActivity : BaseActivity() {
 
             //Clear search and jump to item
             searchHelper.filter(onFinished = {
-                val position = albumAdapter.getPositionFromIndex(currentAlbum.items.indexOf(item))
+                val index = currentAlbum.items.indexOf(item)
+                val position = albumAdapter.getPositionFromIndex(index)
                 albumList.scrollToPosition(position)
+                toggleSelected(index)
             })
         }
 
@@ -600,6 +612,9 @@ class AlbumActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
 
+        //Update settings
+        albumDeselectOnAction = Storage.getBool(StoragePairs.ALBUM_DESELECT_ON_ACTION)
+
         //Not init
         if (!isInit) return
 
@@ -649,7 +664,9 @@ class AlbumActivity : BaseActivity() {
         }
 
         //Deselect items
-        deselectAll()
+        if (action.modifiedAlbums.contains(currentAlbum) || albumDeselectOnAction) {
+            deselectAll()
+        }
 
         //Update items
         for (step in action.itemStepsInGallery) {

@@ -827,6 +827,25 @@ class SettingsActivity : AppCompatActivity() {
                                     )
                                 }
                             }
+
+                            //Divider
+                            GroupDivider()
+
+                            //Unselect on action
+                            GroupItem {
+                                SettingsItem(
+                                    title = R.string.settings_album_deselect_on_action_title,
+                                    description = R.string.settings_album_deselect_on_action_description
+                                ) {
+                                    //Value
+                                    Switch(
+                                        checked = view.albumDeselectOnAction,
+                                        onCheckedChange = { isChecked ->
+                                            view.updateAlbumDeselectOnAction(isChecked)
+                                        }
+                                    )
+                                }
+                            }
                         }
                     }
                 }

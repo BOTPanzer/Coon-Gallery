@@ -163,6 +163,8 @@
     <string name="settings_album_advanced_title">Advanced</string>
     <string name="settings_album_advanced_metadata_title">Show missing metadata icon</string>
     <string name="settings_album_advanced_metadata_description">Show a (?) icon on items without a metadata key if their album has metadata.</string>
+    <string name="settings_album_deselect_on_action_title">Deselect items on action</string>
+    <string name="settings_album_deselect_on_action_description">Deselects items after performing a simple action like edit or share.</string>
     <string name="settings_viewer_shortcuts_title">Shortcuts</string>
     <string name="settings_viewer_shortcuts_properties_title">Properties</string>
     <string name="settings_viewer_shortcuts_properties_description">Show a properties shortcut at the bottom of the screen.</string>

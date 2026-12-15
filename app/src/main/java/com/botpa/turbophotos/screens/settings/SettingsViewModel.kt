@@ -71,6 +71,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     //Album screen
     var albumItemsPerRow by mutableFloatStateOf(Storage.getInt(StoragePairs.ALBUM_ITEMS_PER_ROW).toFloat())
     var albumShowMissingMetadataIcon by  mutableStateOf(Storage.getBool(StoragePairs.ALBUM_SHOW_MISSING_METADATA_ICON))
+    var albumDeselectOnAction by  mutableStateOf(Storage.getBool(StoragePairs.ALBUM_DESELECT_ON_ACTION))
 
     //Viewer screen
     var viewerShowInfo by mutableStateOf(Storage.getBool(StoragePairs.VIEWER_SHOW_PROPERTIES))
@@ -289,6 +290,11 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun updateAlbumShowMissingMetadataIcon(isChecked: Boolean) {
         albumShowMissingMetadataIcon = isChecked
         Storage.putBool(StoragePairs.ALBUM_SHOW_MISSING_METADATA_ICON, isChecked)
+    }
+
+    fun updateAlbumDeselectOnAction(isChecked: Boolean) {
+        albumDeselectOnAction = isChecked
+        Storage.putBool(StoragePairs.ALBUM_DESELECT_ON_ACTION, isChecked)
     }
 
     //Viewer screen

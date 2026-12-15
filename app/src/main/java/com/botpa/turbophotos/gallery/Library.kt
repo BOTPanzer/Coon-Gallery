@@ -615,7 +615,7 @@ object Library {
         if (action.isOfType(ActionType.NONE)) return
 
         //Check if albums were marked as removed
-        if (!action.removedAlbumIndexes.isEmpty()) {
+        if (action.removedAlbumIndexes.isNotEmpty()) {
             //Marked as removed -> Sort indexes
             action.removedAlbumIndexes.sortByDescending { it } //Sort from last to first to allow using a foreach
 
@@ -636,7 +636,7 @@ object Library {
         }
 
         //Check if actions failed
-        if (!action.errors.isEmpty()) {
+        if (action.errors.isNotEmpty()) {
             //Actions failed -> Show dialog
             ErrorsDialog(context, action.errors).buildAndShow()
         }

@@ -25,6 +25,7 @@ object StoragePairs {
     val ALBUM_ITEMS_PER_ROW: Storage.StoragePair<Int> = Storage.StoragePair("Album.itemsPerRow", 3)
     val ALBUM_SHOW_MISSING_METADATA_ICON: Storage.StoragePair<Boolean> = Storage.StoragePair("Album.showMissingMetadataIcon", false)
     val ALBUM_SEARCH_METHOD: Storage.StoragePair<String> = Storage.StoragePair("Album.searchMethod", SearchMethod.ContainsWords.name)
+    val ALBUM_DESELECT_ON_ACTION: Storage.StoragePair<Boolean> = Storage.StoragePair("Album.deselectOnAction", false)
 
     //Viewer screen
     val VIEWER_SHOW_SHARE: Storage.StoragePair<Boolean> = Storage.StoragePair("Viewer.showShare", true)
