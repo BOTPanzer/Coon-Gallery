@@ -213,9 +213,14 @@ class SyncService : Service() {
                     obj.put("albumIndex", albumIndex)
                     obj.put("itemIndex", itemIndex)
                     if (file.exists()) {
+                        //Compute parts
+                        val size = file.length()
+                        val parts = if (size == 0L) 0L else (size + MAX_PART_SIZE - 1) / MAX_PART_SIZE
+
+                        //Add file info
                         obj.put("lastModified", item.lastModified)
-                        obj.put("size", item.size)
-                        obj.put("parts", (item.size / MAX_PART_SIZE) + 1)
+                        obj.put("size", size)
+                        obj.put("parts", parts)
                         obj.put("maxPartSize", MAX_PART_SIZE)
                     }
 
@@ -234,23 +239,36 @@ class SyncService : Service() {
                     val item = album[itemIndex]
                     val file = item.file
 
+                    //Get offset & length
+                    val part: Long = message.get("part").asLong()
+                    val partsCount: Long = if (item.size <= 0L) 0L else (item.size + MAX_PART_SIZE - 1L) / MAX_PART_SIZE
+                    val offset: Long = part * MAX_PART_SIZE
+                    val remaining: Long = item.size - offset
+
                     //Prepare log
                     val requestIndex = message.get("requestIndex").asInt()
                     val requestCount = message.get("requestCount").asInt()
-                    val requestText = "(${requestIndex + 1}/${requestCount})"
-
-                    //Get offset & length
-                    val offset: Int = message.get("part").asInt() * MAX_PART_SIZE
-                    val length = min(item.size.toInt() - offset, MAX_PART_SIZE)
+                    val requestText = if (partsCount <= 1) {
+                        "(${requestIndex + 1}/${requestCount})"
+                    } else {
+                        "(${requestIndex + 1}/${requestCount}, part ${part + 1}/${partsCount})"
+                    }
 
                     //Send file data
                     try {
+                        //Check file & bounds
+                        if (!file.exists() || remaining <= 0L) {
+                            throw IOException("Invalid file or offset")
+                        }
+                        val length = min(remaining, MAX_PART_SIZE).toInt()
+
                         //Read file
                         val bytes = ByteArray(length)
-                        val buffer = BufferedInputStream(Files.newInputStream(file.toPath()))
-                        buffer.skip(offset.toLong())
-                        buffer.read(bytes, 0, bytes.size)
-                        buffer.close()
+                        BufferedInputStream(Files.newInputStream(file.toPath())).use { buffer ->
+                            buffer.skip(offset)
+                            buffer.read(bytes, 0, bytes.size)
+                            buffer.close()
+                        }
 
                         //Log
                         sendLog(getString(R.string.sync_logs_success, requestText))
@@ -543,7 +561,7 @@ class SyncService : Service() {
         private const val NOTIFICATION_CHANNEL_NAME = "Sync service"
 
         //Files
-        private const val MAX_PART_SIZE = 10000000
+        private const val MAX_PART_SIZE = 10000000L
 
     }
 
